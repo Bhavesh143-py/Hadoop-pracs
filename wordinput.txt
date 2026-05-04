@@ -1,0 +1,5 @@
+hello world
+hadoop world
+hello hadoop
+word count
+hello hello
