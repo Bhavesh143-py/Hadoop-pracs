@@ -1,0 +1,29 @@
+import pandas as pd
+import sqlite3
+data = pd.read_excel(r"C:\Users\Bhavesh\Downloads\Ecommerce+Sales+Data.xlsx")
+print("Data:")
+print(data.head())
+
+conn = sqlite3.connect("company.db")
+conn.execute("""
+CREATE TABLE IF NOT EXISTS employees (
+id INTEGER,
+name TEXT,
+salary REAL
+)
+""")
+conn.execute("INSERT INTO employees VALUES (1,'amit',50000)")
+conn.commit()
+    
+sql_data = pd.read_sql_query("SELECT * FROM employees",conn)
+print(sql_data.head())
+
+combine_data = pd.concat([data,sql_data],ignore_index=True)
+combine_data.drop_duplicates(inplace=True)
+combine_data.fillna("N/A",inplace=True)
+print("\ncombined data:")
+print(combine_data)
+
+combine_data.to_excel("final_ouput.xlsx",index=False)
+combine_data.to_sql("final_table",conn,if_exists="replace",index=False)
+conn.close

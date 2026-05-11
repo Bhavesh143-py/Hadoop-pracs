@@ -1,0 +1,45 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Excel file
+file_path = "Ecommerce+Sales+Data.xlsx"
+df = pd.read_excel(file_path, sheet_name="Sheet1")
+
+df.shape
+df.dtypes
+df.head()
+df.isnull().sum()
+
+# Ensure date format is correct
+df['OrderDate'] = pd.to_datetime(df['OrderDate'])
+
+# Optional: drop rows without critical fields
+df = df[df['Total'].notnull()]
+df.shape
+
+# Convert Month names to numbers (if needed)
+df['Month'] = pd.to_datetime(df['Month'], format='%B').dt.month
+
+# Normalize column names (optional)
+df.columns = df.columns.str.lower()
+
+# Example transformation: add a new revenue category column
+df['revenue_category'] = pd.cut(df['total'],
+                                bins=[0, 100, 500, 1000, float('inf')],
+                                labels=['Low', 'Medium', 'High', 'Very High'])
+
+
+plt.figure(figsize=(10, 4))
+
+raw_df = pd.read_excel(file_path, sheet_name="Sheet1")
+plt.subplot(1, 2, 1)
+sns.heatmap(raw_df.isnull(), cbar=False, yticklabels=False)
+plt.title("Missing Data After Load")
+
+plt.subplot(1, 2, 2)
+sns.heatmap(df.isnull(), cbar=False, yticklabels=False)
+plt.title("Missing Data After Transform")
+
+plt.tight_layout()
+plt.show()
