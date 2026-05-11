@@ -1,0 +1,46 @@
+package DC_pracs;
+
+
+
+import java.rmi.Naming;
+import java.util.Scanner;
+
+public class Concat_client {
+    public static void main(String[] args) {
+        try {
+            Concat_service service = (Concat_service) Naming.lookup("rmi://localhost/ConcatService");
+            Scanner sc = new Scanner(System.in);
+
+            while (true) {
+                System.out.println("Menu:");
+                System.out.println("1. Concatenate Strings");
+                System.out.println("2. Exit");
+                System.out.println("Enter choice: ");
+
+                int choice = sc.nextInt();
+                sc.nextLine();
+
+                if (choice == 1) {
+                    System.out.print("Enter first string: ");
+                    String str1 = sc.nextLine();
+
+                    System.out.print("Enter second string: ");
+                    String str2 = sc.nextLine();
+
+                    String result = service.concatenate(str1, str2);
+                    System.out.println("Concatenated Result: " + result);
+                } else if (choice == 2){
+                    System.out.println("Exiting...");
+                    break;
+                } else {
+                    System.out.println("Invalid choice. Please try again");
+                }
+            }
+
+            sc.close();
+        } catch (Exception e) {
+            System.err.println("Client exception: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
